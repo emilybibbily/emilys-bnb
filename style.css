@@ -1,11 +1,6 @@
 
 /* BB BINGUS IS SOOOO KYUTE */
 
-h2 {
-    z-index: 2;
-    padding: 4em 0em 0em 0em;
-}
-
 .hero-container::before {
     content: "";
     position: absolute;
@@ -95,6 +90,54 @@ h2 {
     object-fit: cover;
     margin: 0 0 1rem 1rem;
     border-radius: 50% !important;
+}
+
+.beans {
+    position: absolute;
+    right: 1rem;
+    width: 30px;
+    height: 30px;
+    fill: #E7908B;
+}
+
+.nose {
+    position: absolute;
+    right: 3rem;
+    top: 0.8rem;
+    width: 35px;
+    height: 35px;
+    fill: #E7908B;
+}
+
+.card-footer {
+    border-top: 0px !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.kitty-toggle-btn {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background-color: #ffe5ec;
+    color: #590d22;
+    line-height: 1.1;
+    transition: background-color 0.2s ease;
+}
+
+.kitty-toggle-btn:hover {
+  background-color: #ffccd5;
+  color: #590d22;
+}
+
+.kitty-toggle-btn .chevron-icon {
+  transition: transform 0.25s ease;
+}
+
+.kitty-toggle-btn[aria-expanded="true"] .chevron-icon {
+  transform: rotate(180deg);
 }
 
 @media (min-width: 768px) {
