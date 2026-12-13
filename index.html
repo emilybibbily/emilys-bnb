@@ -7,21 +7,20 @@
     <title>Emily's BnB</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/445cf45d59.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <div class="d-flex text-center hero-container">
-        <div class="row">
-            <div class="jumbotron jumbotron-fluid hero-text">
-                <h1 class="display-1">
-                    <small class="lead d-block mb-n2">welcome to</small>
-                    Emily's BnB
-                </h1>
-            </div>
+    <header class="d-flex text-center hero-container">
+        <div class="container hero-text">
+            <p class="mb-1 hero-eyebrow">welcome to</p>
+            <h1 class="mb-0 hero-title">Emily's BnB</h1>
         </div>
-    </div>
+    </header>
     <div class="d-flex justify-content-center hero-buttons">
         <a href="https://www.facebook.com/emilysbnb" target="_blank" class="btn btn-primary" role="button"><i class="fa-brands fa-facebook"></i> Facebook</a>
         <a href="https://www.instagram.com/emilysbnb/" target="_blank" class="btn btn-primary insta-btn" role="button"><i class="fa-brands fa-instagram"></i> Instagram</a>
@@ -72,7 +71,7 @@
                         <div class="col-md-8 d-flex">
                             <div class="card h-100 card-body d-flex flex-column w-100 border-0">
                                 <h5 class="card-title">Featured Guest</h5>
-                                <h1 class="guest-hero-name">Callie</h1>
+                                <h1 class="guest-hero-name"><span data-cat-name></span></h1>
 
                                 <svg class="beans" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                     <g>
@@ -101,7 +100,7 @@
                                     Color: Calico (Classic Pattern)
                                 </p>
                                 <p>
-                                    My name is Callie! 
+                                    My name is <span data-cat-name></span>! 
                                     I am a sweet and gentle little kitty that loves to be pet, brushed and cuddled. I can be shy at first, but I warm up quickly and love to be around people. I enjoy playing with toys, but I am just as happy being a couch potato. I am looking for a calm and loving home where I can be the center of attention and receive lots of love and care in exchange for unlimited biscuits.
                                 </p>
                                 <!-- <h5>Housekeeping!</h5>
@@ -109,20 +108,20 @@
                                     The kitty condo at Emily's BnB is being prepared for the next guest!<br />Check back soon to see who checks in next! 
                                 </p> -->
                                 <p class="card-text">
-                                    <small class="text-body-secondary">Last updated 04 December</small>
+                                    <small class="text-body-secondary">Last updated 12 December</small>
                                 </p>
                                 <!-- <a href="https://www.wihumane.org/adopt/?_pet_type=cat" class="btn btn-warning btn-lg mt-auto align-self-end" role="button">View More Kitties!</a> -->
-                                <a href="https://www.wihumane.org/pet/62017544/" class="btn btn-secondary btn-md mt-auto align-self-end" role="button">Shelter Profile</a>
-                                <a href="mailto:host@emilysbnb.love" class="btn btn-warning btn-lg mt-auto align-self-end" role="button">Adopt Callie!</a>
+                                <a href="https://www.wihumane.org/pet/62017544/" class="btn btn-outline-nose btn-lg mt-auto align-self-end" role="button">Shelter Profile</a>
+                                <a href="mailto:host@emilysbnb.love" class="btn btn-adopt-pink btn-lg mt-auto align-self-end" role="button">Adopt <span data-cat-name></span>!</a>
                             </div>
                         </div>
                         <div class="card-footer">
                             <button class="btn kitty-toggle-btn w-100 rounded-0 border-0 d-flex flex-column justify-content-center align-items-center gap-0 py-2" 
-                            type="button" 
+                            type="button" F
                             data-bs-toggle="collapse" 
                             data-bs-target="#cardDetails" 
                             aria-expanded="false">
-                                <span>See Callie's Purr-file</span>
+                                <span>See <span data-cat-name></span>'s PurrFile</span>
 
                                 <svg class="chevron-icon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
                                     <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
@@ -131,22 +130,219 @@
                             </button>
                             <div class="collapse" id="cardDetails">
                                 <div class="px-3 pb-3 pt-2 border-top">
-                                    <h2 class="deets-header">Details</h2>
+                                    <div class="d-flex justify-content-center">
+                                        <div class="btn-group btn-group-vertical btn-group-lg purrfile-nav" role="tablist" aria-label="Purrfile Buttons">
+                                            <button type="button" class="btn purrfile-btn active" data-bs-toggle="tab" data-bs-target="#page-details" role="tab" aria-selected="true">Purrsonal Details</button>
+                                            <button type="button" class="btn purrfile-btn" data-bs-toggle="tab" data-bs-target="#page-stats" role="tab" aria-selected="false">Stats</button>
+                                            <button type="button" class="btn purrfile-btn" data-bs-toggle="tab" data-bs-target="#page-medical" role="tab" aria-selected="false">Medical Notes</button>
+                                            <button type="button" class="btn purrfile-btn" data-bs-toggle="tab" data-bs-target="#page-purreferences" role="tab" aria-selected="false">Purreferences</button>
+                                            <button type="button" class="btn purrfile-btn" data-bs-toggle="tab" data-bs-target="#page-gallery" role="tab" aria-selected="false">Gallery</button>
+                                        </div>
+                                    </div>
+                                    <div class="tab-content">
+
+                                        <!-- Purrsonal Details -->
+                                        <div class="purrfile-page tab-pane fade show active" id="page-details" role="tabpanel">
+                                            <h1 class="purrfile-header"><span data-cat-name></span>'s Purrsonal Details</h1>
+                                            <div class="purrfile-section">
+                                                <div class="row align-items-baseline purrfile-details-row">
+                                                    <div class="col-5 purrfile-details-col">
+                                                        <div class="purrfile-content purrfile-details-list m-0">
+                                                            <p class="m-0 purrfile-details-list-item">I am Indoor Only!</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-7 purrfile-details-col">
+                                                        <div class="purrfile-content m-0">
+                                                            <p class="purrfile-details-list-desc">Please don't let me go outside - I'm too sweet for these mean streets.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row align-items-baseline purrfile-details-row">
+                                                    <div class="col-5 purrfile-details-col">
+                                                        <div class="purrfile-content purrfile-details-list m-0">
+                                                            <p class="m-0 purrfile-details-list-item">DOB: <span data-kitty-bd></span></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-7 purrfile-details-col">
+                                                        <div class="purrfile-content m-0">
+                                                            <p class="purrfile-details-list-desc">I remember Vine! Freesh ava ca doo</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row align-items-baseline purrfile-details-row">
+                                                    <div class="col-5 purrfile-details-col">
+                                                        <div class="purrfile-content purrfile-details-list m-0">
+                                                            <p class="m-0 purrfile-details-list-item">Paw Beans: <span data-kitty-pb-color></span></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-7 purrfile-details-col">
+                                                        <div class="purrfile-content m-0">
+                                                            <p class="purrfile-details-list-desc">&nbsp;</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row align-items-baseline purrfile-details-row">
+                                                    <div class="col-5 purrfile-details-col">
+                                                        <div class="purrfile-content purrfile-details-list m-0">
+                                                            <p class="m-0 purrfile-details-list-item">Nose: <span data-kitty-nose-color></span></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-7 purrfile-details-col">
+                                                        <div class="purrfile-content m-0">
+                                                            <p class="purrfile-details-list-desc">&nbsp;</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row align-items-baseline purrfile-details-row">
+                                                    <div class="col-5 purrfile-details-col">
+                                                        <div class="purrfile-content purrfile-details-list m-0">
+                                                            <p class="m-0 purrfile-details-list-item">Eye Color: <span data-kitty-eye-color></span></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-7 purrfile-details-col">
+                                                        <div class="purrfile-content m-0">
+                                                            <p class="purrfile-details-list-desc">&nbsp;</p>
+                                                            <br>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="purrfile-section">
+                                                <h2 class="purrfile-sub-header"><span data-cat-name></span>'s Story</h2>
+                                                <div class="purrfile-content purrfile-history">
+                                                    <p><span data-kitty-story></span></p>
+                                                </div>
+                                            </div>
+                                        
+                                        </div>
+                                        <!-- End of Purrsonal Details -->
+
+                                        <!-- Stats -->
+                                        <div class="purrfile-page tab-pane fade" id="page-stats" role="tabpanel">
+                                            <h1 class="purrfile-header"><span data-cat-name></span>'s Stats</h1>
+                                            <div class="purrfile-section">
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <h2 class="purrfile-sub-header">Purrsonality Chart</h2>
+                                                        <div class="purrfile-content">
+                                                            <div class="stats-chart">
+                                                                <div class="trait-row" data-trait="neat">
+                                                                    <span class="trait-label">Neat</span>
+                                                                    <div class="blocks" aria-label="Neat: 6 out of 10"></div>
+                                                                    <span class="trait-score">6</span>
+                                                                </div>
+                                                                <div class="trait-row" data-trait="outgoing">
+                                                                    <span class="trait-label">Outgoing</span>
+                                                                    <div class="blocks" aria-label="Outgoing: 8 out of 10"></div>
+                                                                    <span class="trait-score">8</span>
+                                                                </div>
+                                                                <div class="trait-row" data-trait="active">
+                                                                    <span class="trait-label">Active</span>
+                                                                    <div class="blocks" aria-label="Active: 4 out of 10"></div>
+                                                                    <span class="trait-score">4</span>
+                                                                </div>
+                                                                <div class="trait-row" data-trait="playful">
+                                                                    <span class="trait-label">Playful</span>
+                                                                    <div class="blocks" aria-label="Playful: 9 out of 10"></div>
+                                                                    <span class="trait-score">9</span>
+                                                                </div>
+                                                                <div class="trait-row" data-trait="nice">
+                                                                    <span class="trait-label">Nice</span>
+                                                                    <div class="blocks" aria-label="Nice: 10 out of 10"></div>
+                                                                    <span class="trait-score">10</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <h2 class="purrfile-sub-header">Leaderboards</h2>
+                                                        <div class="purrfile-content">
+                                                            <ul class="purrfile-rankings" id="kitty-rankings"></ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                
+                                            </div>
+                                        </div>
+                                        <!-- End of Stats -->
+
+                                        <!-- Medical -->
+                                        <div class="purrfile-page tab-pane fade" id="page-medical" role="tabpanel">
+                                            <h1 class="purrfile-header"><span data-cat-name></span>'s Medical Notes</h1>
+                                            <div class="purrfile-section">
+                                                <div class="purrfile-content">
+                                                    <ul>
+                                                        <li>Senior kitty</li>
+                                                        <li>Weight: 9.75 lbs</li>
+                                                        <li>Spayed: Yes</li>
+                                                        <li>Claws: Yes</li>
+                                                        <li>Litterbox Trained: Yes</li>
+                                                        <li>Microchipped: Yes</li>
+                                                        <li>Vaccinations: FVRCP good until 11/3/2029; Rabies good until 11/19/2029</li>
+                                                        <li>Diet: Wet and dry food; No special restrictions</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End of Medical -->
+
+                                        <!-- Purreferences -->
+                                        <div class="purrfile-page tab-pane fade" id="page-purreferences" role="tabpanel">
+                                            <h1 class="purrfile-header"><span data-cat-name></span>'s Purreferences</h1>
+                                            <div class="purrfile-section">
+                                                <div class="purrfile-content">
+                                                    <ul>
+                                                        <li>Enjoys being pet, cuddled and brushed once comfortable</li>
+                                                        <li>Prefers shredded wet food or dry food to pate</li>
+                                                        <li>Likes to play with ribbon wand toys</li>
+                                                        <li>Prefers cronchy treats to churu / lickables</li>
+                                                        <li>Prefers quiet and calm environments</li>
+                                                        <li>Prefers to be the only cat - finds other kitties scary</li>
+                                                        <li>Likes to observe from a distance before engaging</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End of Purreferences -->
+
+                                        <!-- Gallery -->
+                                        <div class="purrfile-page tab-pane fade" id="page-gallery" role="tabpanel">
+                                            <h1 class="purrfile-header"><span data-cat-name></span>'s Gallery</h1>
+                                            <div class="purrfile-section">
+                                                <div class="purrfile-gallery-grid" id="kitty-gallery"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="purrfile-lightbox" id="purrfile-lightbox" hidden aria-modal="true" role="dialog">
+                                            <button type="button" class="purrfile-lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+                                            <img id="lightbox-img" src="" alt="" />
+                                            <p class="purrfile-lightbox-caption" id="lightbox-caption"></p>
+                                        </div>
+                                        <!-- End of Gallery -->
+                                    </div>
+                                    
+                                    
+                                    
+                                    
+
+
+                                <!--
+                                    <h2 class="stat-header">CAT STATS</h2>
                                     <ul>
-                                        <li>Paw Beans: Pink</li>
-                                        <li>Nose: Pink</li>
-                                        <li>Birthday: 11/3/2014</li>
                                         <li>Weight: 9.75 lbs</li>
+                                        <li>Nose: Pink</li>
                                         <li>Indoor only</li>
                                         <li>Spayed: Yes</li>
                                         <li>Claws: Yes</li>
                                         <li>Litterbox Trained: Yes</li>
                                         <li>Microchipped: Yes</li>
                                         <li>Vaccinations: FVRCP good until 11/3/2029; Rabies good until 11/19/2029</li>
-                                        <li>Adoption Fee: Name Your Fee</li>
+                                        
                                     </ul>
-                                    <h2 class="stat-header">Personality</h2>
-                                    <h3 class="stat-rankings">Rankings:</h3>
+                                    <h3 class="stat-header">Personality</h3>
+                                    <h4 class="stat-rankings">Rankings:</h4>
                                     <ul>
                                         <li>Energy Level: Low</li>
                                         <li>Playfulness: Moderate</li>
@@ -155,13 +351,20 @@
                                         <li>Chattiness: Low</li>
                                         <li>Gentleness: Very High</li>
                                     </ul>
-                                    <h3 class="stat-facts">Facts:</h3>
+                                    <h4 class="stat-facts">Facts:</h4>
                                     <ul>
                                         <li>Enjoys being pet, cuddled and brushed</li>
                                         <li>Prefers shredded wet food or dry food to pate</li>
                                         <li>Likes to play with ribbon wand toys</li>
                                         <li>Prefers cronchy treats to churu / lickables</li>
                                     </ul>
+                                    <h4 class="stat-reqs">Requirements:</h4>
+                                    <ul>
+                                        <li>Daily brushing</li>
+                                        <li>Patience with introductions to people and animals</li>
+                                    </ul>
+                                -->
+
                                 </div>
                             </div>
                         </div>
@@ -192,7 +395,7 @@
                 We act as a middle-ground for the Wisconsin Humane Society, allowing these animals precious space to destress before transitioning to their adopter's home!
                 <br><br>
                 Emily's BnB takes on individual and single-litter cases to give each kitty the best of our undivided attention.
-                We exclusively use positive reinforcement with our guests and do not believe in socialization-by-force.
+                We exclusively use positive reinforcement with our guests and do not believe in socialization-by-force. While it might seem like you <i>have</i> to force a shy or fearful cat to interact or else they don't "get it", we have found that a foundation of patience and gentle encouragement yields confident companion cats that genuinely want to spend time with people.
                 <br><br>
                 <strong>Please note: </strong>Emily's BnB will <strong>never</strong> ask for payment or billing information. 
                 All adoptions are handled exclusively through the Wisconsin Humane Society's Foster Facilitated Adoption service.
@@ -206,7 +409,7 @@
                     <p class="history-text-body">
                         Emily's BnB is dedicated to the memory of Miss Emily Montgomery.</br>Miss Emily was born on 17 May 2023. 
                         She was a highly intelligent, loving companion and fierce hunter of shoestrings (AKA 'spaghetti').
-                        She suddenly passed on 25 July 2026 from large cell renal lymphoma.
+                        She suddenly passed on 25 July 2026 from large cell renal lymphoma. We miss our cheddar biscuit. Emily's BnB (AKA our closet) is dedicated to her memory, as she was always our biggest, bravest, scaredy-cat.
                     </p>
                 </div>
                 <img src="images/testemily-square.png" class="rounded-circle img-fluid emilys-history-photo" alt="Miss Emily">
@@ -217,6 +420,191 @@
         <div class="row footer"><p></p></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    const CAT_NAME = "Callie";
+
+    document.querySelectorAll("[data-cat-name]").forEach((el) => {
+      el.textContent = CAT_NAME;
+    });
+
+    // Purr-file
+    // Purrsonal Details
+    const KITTY_BD = "11 March 2014";
+    const KITTY_PB_COLOR = "Pink";
+    const KITTY_NOSE_COLOR = "Pink";
+    const BEANS_NOSE_COLOR_MAP = {
+        Pink: "#faabb9",
+        Black: "#2E2B2B",
+        Brown: "#A52A2A",
+        Chickpea: "#F1E0C5",
+        Brick: "#B22222"
+    };
+    const beanHex = BEANS_NOSE_COLOR_MAP[KITTY_PB_COLOR] || "#E7908B";
+    const noseHex = BEANS_NOSE_COLOR_MAP[KITTY_NOSE_COLOR] || "#E7908B";
+    const KITTY_EYE_COLOR = "Green";
+    const KITTY_STORY = "Callie was given to the Wisconsin Humane Society along with her previous cohabitant and kitty frenemy after living with the same family since 6 months of age. She checked in to Emily's BnB on 01 December 2026. Callie is a bit of a fraidy-cat, but very sweet. Her anxiety has not manifested in any aggressive behavior towards humans either in shelter or in foster. She reacts to other cats defensively with hissing, but likewise seeks to hide or avoid them instead of confrontation."
+
+    document.querySelectorAll("[data-kitty-bd]").forEach((el) => {
+      el.textContent = KITTY_BD;
+    });
+    document.querySelectorAll("[data-kitty-pb-color]").forEach((el) => {
+      el.textContent = KITTY_PB_COLOR;
+    });
+    document.querySelectorAll("[data-kitty-nose-color]").forEach((el) => {
+      el.textContent = KITTY_NOSE_COLOR;
+    });
+    document.querySelectorAll("[data-kitty-eye-color]").forEach((el) => {
+      el.textContent = KITTY_EYE_COLOR;
+    });
+    document.querySelectorAll("[data-kitty-story]").forEach((el) => {
+      el.textContent = KITTY_STORY;
+    });
+    document.documentElement.style.setProperty('--beans-fill', beanHex);
+    document.documentElement.style.setProperty('--nose-fill', noseHex);
+
+    // Stats Chart
+    const KITTY_PERSONALITY = {
+        neat: 8,
+        outgoing: 2,
+        active: 2,
+        playful: 6,
+        nice: 10
+    };
+
+    function renderKittyPersonality(scores) {
+        document.querySelectorAll(".trait-row").forEach((row) => {
+            const trait = row.dataset.trait;
+            const value = Math.max(0, Math.min(10, Number(scores[trait] ?? 0)));
+            const track = row.querySelector(".blocks");
+            const scoreEl = row.querySelector(".trait-score");
+            const label = row.querySelector(".trait-label")?.textContent || trait;
+
+            track.innerHTML = "";
+            track.setAttribute("aria-label", `${label}: ${value} out of 10`);
+
+            for (let i = 1; i <= 10; i++) {
+                const pip = document.createElement("span");
+                pip.className = i <= value ? "pip filled" : "pip";
+                track.appendChild(pip);
+            }
+
+            if (scoreEl) {
+                scoreEl.textContent = value;
+            }
+        });
+    }
+
+    renderKittyPersonality(KITTY_PERSONALITY);
+
+    const KITTY_RANKINGS = [
+        { rank: 1, title: "Longest Nap", note: "Sleeping beauty" },
+        { rank: 1, title: "Most Brushed", note: "The limiting factor is you" },
+        { rank: 1, title: "Most Corner Chin Rubs on a Single Object", note: "It has been reduced to dust" },
+        { rank: 1, title: "Most Tiny Biscuits Kneaded in 30 mins", note: "Had to be at least 1 billion" },
+        { rank: 2, title: "Tallest Kitty in Foster Home", note: "She only beat the kitten" },
+        { rank: 1, title: "Widest Kitty in Foster Home", note: "Prime loaf dimensions" },
+        { rank: 1, title: "Sweetest Kitty in Foster Home", note: "Undefeated champion" }
+    ];
+
+    function renderRankings(rankings) {
+        const list = document.getElementById("kitty-rankings");
+        if (!list) return;
+
+        list.innerHTML = "";
+
+        rankings.forEach(({ rank, title, note }) => {
+            const li = document.createElement("li");
+            li.className = "ranking-item";
+
+            const badge = document.createElement("span");
+            badge.className = `ranking-badge rank-${rank}`;
+            badge.textContent = `#${rank}`;
+
+            const textWrap = document.createElement("div");
+            textWrap.className = "ranking-title";
+            textWrap.textContent = title;
+
+            if (note) {
+                const sub = document.createElement("span");
+                sub.className = "ranking-note";
+                sub.textContent = note;
+                textWrap.appendChild(sub);
+            }
+
+            li.append(badge, textWrap);
+            list.appendChild(li);
+        });
+    }
+    renderRankings(KITTY_RANKINGS);
+
+    const KITTY_GALLERY = [
+        {
+            src: "images/callie-beans.jpg",
+            alt: "Callie's pink beans with tiny birthmark",
+            caption: "Callie's pink beans"
+        },
+        {
+            src: "images/callie-play.jpg",
+            alt: "Callie playing with a ribbon toy",
+            caption: "Playtime"
+        },
+        {
+            src: "images/callie-shrimp.jpg",
+            alt: "Callie in shrimp pose",
+            caption: "Shrimp pose"
+        }
+    ];
+
+    function renderKittyGallery(photos) {
+        const grid = document.getElementById("kitty-gallery");
+        const lightbox = document.getElementById("purrfile-lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+        const closeBtn = document.getElementById("lightbox-close");
+
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        photos.forEach(({ src, alt, caption }) => {
+            const card = document.createElement("figure");
+            card.className = "purrfile-photo-card";
+
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = alt || caption || "Cat photo";
+            img.loading = "lazy";
+
+            card.appendChild(img);
+
+            if (caption) {
+                const cap = document.createElement("figcaption");
+                cap.className = "purrfile-photo-caption";
+                cap.textContent = caption;
+                card.appendChild(cap);
+            }
+
+            card.addEventListener("click", () => {
+                if (!lightbox || !lightboxImg) return;
+                lightboxImg.src = src;
+                lightboxImg.alt = img.alt;
+                if (lightboxCaption) lightboxCaption.textContent = caption || "";
+                lightbox.hidden = false;
+            });
+
+            grid.appendChild(card);
+        });
+
+        closeBtn?.addEventListener("click", () => {
+            if (lightbox) lightbox.hidden = true;
+        });
+
+        lightbox?.addEventListener("click", (e) => {
+            if (e.target === lightbox) lightbox.hidden = true;
+        });
+    }
+    renderKittyGallery(KITTY_GALLERY);
+
+  </script>
 </body>
 
 </html>
